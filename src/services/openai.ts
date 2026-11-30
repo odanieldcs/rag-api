@@ -4,14 +4,14 @@ import { config } from "../config.js";
 export const embeddings = new OpenAIEmbeddings({
 	apiKey: config.openai.apiKey,
 	model: "text-embedding-3-small",
-	maxRetries: 2, // Tenta novamente em caso de falha
-	timeout: 10000, // Tempo limite de 10 segundos
+	maxRetries: 2,
+	timeout: 10000,
 });
 
 export const llm = new ChatOpenAI({
 	apiKey: config.openai.apiKey,
-	model: "gpt-4o-mini", // Modelo otimizado para custo e desempenho
-	temperature: 0, // Respostas mais determinísticas / menos criativas
-	maxRetries: 2, // Tenta novamente em caso de falha
-	timeout: 30000, // Tempo limite de 30 segundos
+	model: "gpt-4o-mini", // model balanced for cost and performance
+	temperature: 0,
+	maxRetries: 2,
+	timeout: 30000,
 });

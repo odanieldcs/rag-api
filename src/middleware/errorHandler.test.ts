@@ -18,26 +18,26 @@ describe("errorHandler", () => {
 		const details = [{ field: "question", message: "Question is required" }];
 
 		const response = await request(
-			appThrowing(new AppError(400, "Erro de validação", true, details)),
+			appThrowing(new AppError(400, "Validation error", true, details)),
 		).get("/");
 
 		expect(response.status).toBe(400);
 		expect(response.body).toEqual({
 			success: false,
-			message: "Erro de validação",
+			message: "Validation error",
 			details,
 		});
 	});
 
 	it("leaves details out when the AppError has none", async () => {
 		const response = await request(
-			appThrowing(new AppError(400, "Nenhum arquivo enviado")),
+			appThrowing(new AppError(400, "No file uploaded")),
 		).get("/");
 
 		expect(response.status).toBe(400);
 		expect(response.body).toEqual({
 			success: false,
-			message: "Nenhum arquivo enviado",
+			message: "No file uploaded",
 		});
 	});
 

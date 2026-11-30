@@ -16,8 +16,8 @@ export async function initQdrantCollection() {
 	if (!exists) {
 		await qdrantClient.createCollection(config.qdrant.collectionName, {
 			vectors: {
-				size: 1536, // Tamanho do vetor do OpenAI Embedding para text-embedding-3-small
-				distance: "Cosine", // Métrica padrão de similaridade para embeddings de texto
+				size: 1536, // vector size of the OpenAI text-embedding-3-small model
+				distance: "Cosine", // standard similarity metric for text embeddings
 			},
 		});
 

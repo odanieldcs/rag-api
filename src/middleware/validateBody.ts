@@ -14,7 +14,7 @@ export function validateBody<T extends z.ZodTypeAny>(schema: T) {
 					field: err.path.join("."),
 					message: err.message,
 				}));
-				throw new AppError(400, "Erro de validação", true, messages);
+				throw new AppError(400, "Validation error", true, messages);
 			}
 			next(error);
 		}
