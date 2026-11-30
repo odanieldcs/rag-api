@@ -1,30 +1,9 @@
 import fs from "node:fs";
-import cors from "cors";
-import express from "express";
+import { createApp } from "./app.js";
 import { config } from "./config.js";
-import { errorHandler } from "./middleware/errorHandler.js";
-import { documentsRouter } from "./routes/document.js";
-import { queryRouter } from "./routes/query.js";
-import { ragRouter } from "./routes/rag.js";
 import { initQdrantCollection } from "./services/qdrant.js";
 
-const app = express();
-
-app.use(express.json());
-app.use(
-	cors({
-		origin: "*",
-	}),
-);
-
-app.get("/health", (req, res) => {
-	res.send("OK");
-});
-
-app.use("/documents", documentsRouter);
-app.use("/query", queryRouter);
-app.use("/rag", ragRouter);
-app.use(errorHandler);
+const app = createApp();
 
 // ensure the uploads directory exists, create if it doesn't
 if (!fs.existsSync(config.uploads.directory)) {
