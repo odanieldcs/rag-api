@@ -41,6 +41,18 @@ npm run dev            # API on http://localhost:3000
 
 Check that it is running with `curl localhost:3000/health`, which returns `OK`.
 
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Starts the API with reload on change |
+| `npm test` | Runs the automated tests (Vitest and supertest). No OpenAI key, Qdrant or network needed |
+| `npm run test:coverage` | Runs the tests with a coverage report in `coverage/` |
+| `npm run smoke` | Calls every endpoint against a real API and Qdrant, and prints a normalized output |
+| `npm run smoke:diff a.txt b.txt` | Compares two smoke outputs, tolerating small score differences caused by embedding noise |
+
+The smoke test starts its own API on a separate port and Qdrant collection, and makes a few paid OpenAI calls. Its options are described at the top of [scripts/smoke.sh](scripts/smoke.sh). To compare a branch with `main`, save `npm run -s smoke` on each and run `npm run -s smoke:diff`.
+
 ## Configuration
 
 Variables are read from `.env`.
@@ -91,10 +103,15 @@ src/
   routes/       HTTP endpoints
   services/     PDF loading, embeddings, Qdrant and the RAG chain
   middleware/   upload, validation and error handling
+  errors/       AppError, the error type turned into HTTP responses
   schemas/      zod request schemas
+  app.ts        createApp(): builds the Express app, used by the server and the tests
   config.ts     environment configuration
   index.ts      server entry point
+scripts/        smoke test and its comparison tool
 ```
+
+Tests sit next to the code they cover, as `*.test.ts`.
 
 ## Security notes
 
@@ -105,5 +122,9 @@ src/
 
 - PDF only.
 - Answers are always in Brazilian Portuguese.
-- No production build yet: the only script is `npm run dev`.
-- No automated tests.
+- No production build yet: there is no `build` or `start` script.
+- Automated tests cover the health check, error handling and request validation. Tests for the remaining routes are in progress.
+
+## License
+
+[MIT](LICENSE)
