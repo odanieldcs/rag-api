@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { Router } from "express";
 import { upload } from "../middleware/upload.js";
-import { validateFile } from "../middleware/validation.js";
+import { validateFile } from "../middleware/validateFile.js";
 import { processDocument } from "../services/document.js";
 
 export const documentsRouter = Router();

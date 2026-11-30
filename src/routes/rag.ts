@@ -1,11 +1,11 @@
 import { Router } from "express";
-import { validateSchema } from "../middleware/validation.js";
+import { validateBody } from "../middleware/validateBody.js";
 import { type QueryInput, querySchema } from "../schemas/index.js";
 import { queryRAG, streamRAG } from "../services/rag.js";
 
 export const ragRouter = Router();
 
-ragRouter.post("/", validateSchema(querySchema), async (req, res) => {
+ragRouter.post("/", validateBody(querySchema), async (req, res) => {
 	try {
 		const { question, topK } = req.body as QueryInput;
 		const result = await queryRAG({ question, topK });
@@ -24,7 +24,7 @@ ragRouter.post("/", validateSchema(querySchema), async (req, res) => {
 
 ragRouter.post(
 	"/stream",
-	validateSchema(querySchema),
+	validateBody(querySchema),
 	async (req, res, next) => {
 		const startTime = Date.now();
 
