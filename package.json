@@ -8,7 +8,9 @@
     "npm": ">=11"
   },
   "scripts": {
-    "dev": "tsx watch src/index.ts"
+    "dev": "tsx watch src/index.ts",
+    "smoke": "bash scripts/smoke.sh",
+    "smoke:diff": "bash scripts/smoke-diff.sh"
   },
   "keywords": [],
   "author": "Daniel Castro",
