@@ -6,7 +6,7 @@ import { fileUploadSchema } from "../schemas/index.js";
 export function validateFile(req: Request, res: Response, next: NextFunction) {
 	try {
 		if (!req.file) {
-			throw new AppError(400, "Nenhum arquivo enviado");
+			throw new AppError(400, "No file uploaded");
 		}
 
 		fileUploadSchema.parse({
@@ -18,7 +18,7 @@ export function validateFile(req: Request, res: Response, next: NextFunction) {
 		next();
 	} catch (error) {
 		if (error instanceof z.ZodError) {
-			const message = error.issues[0]?.message || "Arquivo inválido";
+			const message = error.issues[0]?.message || "Invalid file";
 			throw new AppError(400, message);
 		}
 		next(error);

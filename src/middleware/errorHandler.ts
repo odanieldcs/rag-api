@@ -11,11 +11,11 @@ export function errorHandler(
 		return res.status(err.statusCode).json({
 			success: false,
 			message: err.message,
-			...(err.details && { details: err.details }), // inclui detalhes se existirem
+			...(err.details && { details: err.details }), // include details when present
 		});
 	}
 
-	console.error("Erro inesperado:", err);
+	console.error("Unexpected error:", err);
 
 	return res.status(500).json({
 		success: false,

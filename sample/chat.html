@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>RAG Streaming</title>
@@ -45,16 +45,17 @@
 <body>
   <h1>RAG Streaming</h1>
   
-  <input 
-    type="text" 
+  <!-- The sample question is in Portuguese because the RAG prompt (src/services/rag.ts) answers in Brazilian Portuguese. -->
+  <input
+    type="text"
     id="question" 
-    placeholder="Digite sua pergunta..."
+    placeholder="Type your question..."
     value="Qual foi a receita da Nike em 2023?"
   />
   
-  <button onclick="startStream()">Enviar</button>
+  <button onclick="startStream()">Send</button>
   
-  <div id="response" class="loading">Resposta aparecerá aqui...</div>
+  <div id="response" class="loading">The answer will appear here...</div>
   <div id="sources"></div>
 
   <script>
@@ -68,12 +69,12 @@
       responseDiv.className = 'loading';
       sourcesDiv.textContent = '';
 
-      // Criar EventSource
+      // Create EventSource
       const eventSource = new EventSource(
         `http://localhost:3000/rag/stream?question=${encodeURIComponent(question)}`
       );
 
-      // SSE não suporta POST com corpo, então usamos fetch
+      // EventSource does not support POST with a body, so fetch is used
       fetch('http://localhost:3000/rag/stream', {
         method: 'POST',
         headers: {
@@ -99,7 +100,7 @@
                 if (data.type === 'sources') {
                   // Build nodes with textContent: fileName comes from the uploader
                   const title = document.createElement('strong');
-                  title.textContent = 'Fontes:';
+                  title.textContent = 'Sources:';
                   sourcesDiv.replaceChildren(title);
                   data.content.forEach(s => {
                     sourcesDiv.append(
@@ -115,7 +116,7 @@
                 }
                 
                 if (data.type === 'done') {
-                  console.log('Stream concluído');
+                  console.log('Stream finished');
                 }
               }
             });
@@ -127,7 +128,7 @@
         read();
       })
       .catch(error => {
-        responseDiv.textContent = 'Erro: ' + error.message;
+        responseDiv.textContent = 'Error: ' + error.message;
       });
     }
   </script>
