@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import { fileUploadSchema } from "../schemas/index.js";
-import { AppError } from "./errorHandler.js";
+import { AppError } from "../errors/AppError.js";
 
 export function validateSchema<T extends z.ZodTypeAny>(schema: T) {
 	return (req: Request, res: Response, next: NextFunction) => {

@@ -5,6 +5,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	test: {
 		include: ["src/**/*.test.ts"],
+		// restore every vi.spyOn after each test, so no file has to do it by hand
+		restoreMocks: true,
 		// src/config.ts reads process.env when it is imported and throws without
 		// the API keys, and the SDK clients are built from it at import time too.
 		// Every test that loads the app needs these values. dotenv never overrides
