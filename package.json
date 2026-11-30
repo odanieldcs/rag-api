@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "smoke": "bash scripts/smoke.sh",
-    "smoke:diff": "bash scripts/smoke-diff.sh"
+    "smoke:diff": "bash scripts/smoke-diff.sh",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "keywords": [],
   "author": "Daniel Castro",
@@ -33,8 +35,12 @@
     "@types/express": "^5.0.6",
     "@types/multer": "^2.3.0",
     "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "supertest": "^7.3.2",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "undici": "^7.30.2"
