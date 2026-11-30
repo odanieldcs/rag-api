@@ -2,7 +2,8 @@ import type { NextFunction, Request, Response } from "express";
 import { AppError } from "../errors/AppError.js";
 
 export function errorHandler(
-	err: AppError,
+	// Express passes whatever was thrown or given to next(), not only AppError
+	err: unknown,
 	req: Request,
 	res: Response,
 	next: NextFunction,
@@ -11,7 +12,7 @@ export function errorHandler(
 		return res.status(err.statusCode).json({
 			success: false,
 			message: err.message,
-			...(err.details && { details: err.details }), // include details when present
+			details: err.details || undefined,
 		});
 	}
 
