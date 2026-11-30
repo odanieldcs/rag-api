@@ -1,7 +1,6 @@
 {
   "name": "rag-api",
   "version": "1.0.0",
-  "main": "index.js",
   "type": "module",
   "engines": {
     "node": ">=26 <27",
@@ -16,8 +15,8 @@
   },
   "keywords": [],
   "author": "Daniel Castro",
-  "license": "ISC",
-  "description": "",
+  "license": "MIT",
+  "description": "REST API for question answering over PDFs (RAG): upload a PDF, ask questions and get answers with their sources, optionally streamed over SSE.",
   "dependencies": {
     "@langchain/core": "^1.5.1",
     "@langchain/openai": "^1.8.5",
